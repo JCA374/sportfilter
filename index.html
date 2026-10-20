@@ -15,6 +15,9 @@
     --accent: #1f6f5c;
     --accent-text: #ffffff;
     --code-bg: #efeee8;
+    --yes: #1f6f3c;
+    --part: #8a5a00;
+    --no: #a33a2a;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -26,6 +29,9 @@
       --accent: #5fbfa5;
       --accent-text: #0f1a17;
       --code-bg: #2a2927;
+      --yes: #7fd49a;
+      --part: #e8b860;
+      --no: #f08a78;
     }
   }
   * { box-sizing: border-box; }
@@ -88,6 +94,24 @@
     font-size: .9rem;
   }
   b { font-weight: 600; }
+  h3 { font-size: 1rem; margin: 20px 0 8px; }
+  .table-wrap { overflow-x: auto; margin-bottom: 16px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: .95rem;
+  }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+  td:first-child { white-space: nowrap; }
+  .yes { color: var(--yes); font-weight: 600; }
+  .part { color: var(--part); font-weight: 600; }
+  .no { color: var(--no); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -103,18 +127,65 @@
     </div>
   </div>
 
-  <h2>Så lägger du till filtret</h2>
+  <h2>Var fungerar filtret?</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Enhet</th><th>App</th><th>Fungerar</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Dator</td><td>AdGuard-tillägget i Chrome, Firefox, Edge eller Opera (gratis)</td><td class="yes">Ja, i den webbläsaren</td></tr>
+        <tr><td>Dator</td><td>AdGuard för Windows eller Mac (betalapp)</td><td class="yes">Ja, i alla webbläsare</td></tr>
+        <tr><td>iPhone</td><td>AdGuard-appen med Premium och <b>Avancerat skydd</b></td><td class="yes">Ja, i Safari</td></tr>
+        <tr><td>iPhone</td><td>AdGuard-appen utan Premium</td><td class="part">Delvis: sportsidor blockeras, men många puffar syns kvar</td></tr>
+        <tr><td>iPhone</td><td>Chrome, Firefox eller andra webbläsare</td><td class="no">Nej</td></tr>
+        <tr><td>Alla</td><td>AdGuard DNS eller AdGuard Home</td><td class="no">Nej</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Filtret döljer delar av sidor, till exempel puffar vars rubrik nämner fotboll. Det kräver att AdGuard körs i webbläsaren. AdGuard DNS och AdGuard Home ser bara vilka sajter du besöker, inte innehållet på sidan. På iPhone kan bara Safari använda blockerare. Utan Premium kör Safari en enklare blockerare som inte klarar textreglerna.</p>
+
+  <h2>Så lägger du till filtret på datorn</h2>
+  <h3>AdGuard-tillägget i webbläsaren</h3>
   <ol>
     <li>Kopiera länken ovan.</li>
-    <li>Öppna AdGuard och gå till <b>Filter</b> → <b>Egna filter</b> (Custom filters).</li>
-    <li>Välj <b>Lägg till eget filter</b> och klistra in länken.</li>
-    <li>Bekräfta och se till att filtret är påslaget.</li>
+    <li>Klicka på AdGuard-ikonen i webbläsarens verktygsfält och sedan på kugghjulet för att öppna inställningarna.</li>
+    <li>Gå till <b>Filter</b> → <b>Egna filter</b> (Custom).</li>
+    <li>Klicka på <b>Lägg till eget filter</b>, klistra in länken och klicka på <b>Nästa</b>.</li>
+    <li>Bekräfta, och kontrollera att filtret är påslaget.</li>
     <li>Ladda om sidan med <b>Ctrl+Shift+R</b> (Mac: <b>Cmd+Shift+R</b>).</li>
   </ol>
+  <h3>AdGuard för Windows eller Mac</h3>
+  <ol>
+    <li>Kopiera länken ovan.</li>
+    <li>Öppna AdGuard och gå till <b>Inställningar</b> → <b>Filter</b> → <b>Egna filter</b>.</li>
+    <li>Välj <b>Lägg till eget filter</b>, klistra in länken och bekräfta.</li>
+  </ol>
+
+  <h2>Så lägger du till filtret på iPhone</h2>
+  <p>Du behöver appen <b>AdGuard</b> från App Store, AdGuard Premium och iOS 15 eller senare. Filtret fungerar bara i Safari.</p>
+  <h3>1. Slå på AdGuard i Safari</h3>
+  <ol>
+    <li>Öppna iPhonens <b>Inställningar</b> → <b>Appar</b> → <b>Safari</b> → <b>Tillägg</b>. På äldre iOS heter det <b>Inställningar</b> → <b>Safari</b> → <b>Tillägg</b>.</li>
+    <li>Slå på alla AdGuard-blockerare i listan.</li>
+    <li>Tryck på <b>AdGuard</b> (tillägget), slå på det och välj <b>Tillåt</b> för <b>Alla webbplatser</b>.</li>
+  </ol>
+  <h3>2. Slå på Avancerat skydd</h3>
+  <ol>
+    <li>Öppna AdGuard-appen och tryck på sköldikonen (<b>Skydd</b>) längst ned.</li>
+    <li>Tryck på <b>Avancerat skydd</b> och slå på det.</li>
+  </ol>
+  <h3>3. Lägg till filtret</h3>
+  <ol>
+    <li>Kopiera länken ovan. Tryck på <b>Kopiera</b> om du har den här sidan öppen i telefonen.</li>
+    <li>I AdGuard-appen: <b>Skydd</b> → <b>Safari-skydd</b> → <b>Filter</b> → <b>Egna filter</b>.</li>
+    <li>Tryck på <b>Lägg till ett filter</b>, klistra in länken och tryck på <b>Nästa</b> och sedan <b>Lägg till</b>.</li>
+    <li>Öppna sajten i Safari och dra ned för att ladda om sidan.</li>
+  </ol>
+  <p>Menynamnen kan vara på engelska om telefonen eller appen är inställd på engelska: <i>Protection</i>, <i>Safari protection</i>, <i>Filters</i>, <i>Custom</i>, <i>Advanced protection</i>.</p>
 
   <h2>Om något inte döljs</h2>
-  <p>AdGuard hämtar nya versioner av listan med jämna mellanrum, ofta bara en gång per dygn. Har listan ändrats nyligen, tryck på <b>Sök efter uppdateringar</b> (Check for updates) under Filter och ladda om sidan.</p>
-  <p class="note">Filtret behöver AdGuards webbläsartillägg eller AdGuard-appen. AdGuard DNS och AdGuard Home kan bara blockera hela sidor, inte dölja delar av en sida.</p>
+  <p>AdGuard hämtar nya versioner av listan med jämna mellanrum, ofta bara en gång per dygn. Har listan ändrats nyligen behöver du uppdatera den själv. På datorn trycker du på <b>Sök efter uppdateringar</b> (Check for updates) under Filter. På iPhone drar du ned på startsidan i AdGuard-appen. Ladda sedan om sidan.</p>
 
   <h2>Vad som döljs</h2>
   <ul>
