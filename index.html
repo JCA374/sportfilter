@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sportfilter för AdGuard</title>
+<meta name="description" content="AdGuard-filter som döljer sport på Aftonbladet, Sveriges Radio och SVT.">
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --text: #1d1d1b;
+    --muted: #5d5d58;
+    --border: #dddbd3;
+    --accent: #1f6f5c;
+    --accent-text: #ffffff;
+    --code-bg: #efeee8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614;
+      --surface: #201f1d;
+      --text: #ecebe6;
+      --muted: #a3a29b;
+      --border: #3a3935;
+      --accent: #5fbfa5;
+      --accent-text: #0f1a17;
+      --code-bg: #2a2927;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.15rem; margin: 40px 0 12px; }
+  p { margin: 0 0 12px; }
+  .lead { color: var(--muted); font-size: 1.1rem; margin-bottom: 32px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .label { font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+  .url-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .url {
+    flex: 1 1 280px;
+    min-width: 0;
+    font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--code-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+  button {
+    font: inherit;
+    font-weight: 600;
+    background: var(--accent);
+    color: var(--accent-text);
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 18px;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  ol, ul { padding-left: 22px; margin: 0 0 12px; }
+  li { margin-bottom: 6px; }
+  .note {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 14px;
+    color: var(--muted);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
+  .tags li {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: .9rem;
+  }
+  b { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sportfilter för AdGuard</h1>
+  <p class="lead">En filterlista som döljer sport på Aftonbladet, Sveriges Radio och SVT. Lägg till den en gång, så uppdateras den av sig själv.</p>
+
+  <div class="card">
+    <div class="label">Filterlänk</div>
+    <div class="url-row">
+      <code class="url" id="url">https://gist.githubusercontent.com/JCA374/9b5e7e1ecbf303cf8a96cff089e934bb/raw/sport.txt</code>
+      <button type="button" id="copy">Kopiera</button>
+    </div>
+  </div>
+
+  <h2>Så lägger du till filtret</h2>
+  <ol>
+    <li>Kopiera länken ovan.</li>
+    <li>Öppna AdGuard och gå till <b>Filter</b> → <b>Egna filter</b> (Custom filters).</li>
+    <li>Välj <b>Lägg till eget filter</b> och klistra in länken.</li>
+    <li>Bekräfta och se till att filtret är påslaget.</li>
+    <li>Ladda om sidan med <b>Ctrl+Shift+R</b> (Mac: <b>Cmd+Shift+R</b>).</li>
+  </ol>
+
+  <h2>Om något inte döljs</h2>
+  <p>AdGuard hämtar nya versioner av listan med jämna mellanrum, ofta bara en gång per dygn. Har listan ändrats nyligen, tryck på <b>Sök efter uppdateringar</b> (Check for updates) under Filter och ladda om sidan.</p>
+  <p class="note">Filtret behöver AdGuards webbläsartillägg eller AdGuard-appen. AdGuard DNS och AdGuard Home kan bara blockera hela sidor, inte dölja delar av en sida.</p>
+
+  <h2>Vad som döljs</h2>
+  <ul>
+    <li><b>aftonbladet.se:</b> Sportbladet</li>
+    <li><b>sverigesradio.se:</b> Radiosporten och Sportextra</li>
+    <li><b>svt.se:</b> SVT Sport</li>
+  </ul>
+  <p>På alla tre sajterna döljs också artiklar om:</p>
+  <ul class="tags">
+    <li>derby</li><li>Hammarby</li><li>Leksand</li><li>Djurgården</li><li>AIK</li>
+    <li>hockey</li><li>SHL</li><li>fotboll</li><li>Allsvenskan</li><li>HV71</li>
+  </ul>
+</main>
+<script>
+  const btn = document.getElementById('copy');
+  const url = document.getElementById('url').textContent;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById('url'));
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+    }
+    btn.textContent = 'Kopierad!';
+    setTimeout(() => (btn.textContent = 'Kopiera'), 2000);
+  });
+</script>
+</body>
+</html>
